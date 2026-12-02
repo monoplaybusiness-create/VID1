@@ -13,12 +13,12 @@ Animated YouTube explainers built with Remotion.
 
 - `src/SwitzerlandE/` — full video in the channel style (Style E): "Switzerland Has No Oil, No Sea and No Gold Mines. So Why Is It So Rich?" (composition `SwitzerlandE`)
 - `src/Switzerland/` — the same video in Style D (composition `Switzerland`)
-- `.github/workflows/render.yml` — renders a video on GitHub Actions (Actions → Render video → Run workflow). Needs a `VOICEOVER_URL` repository secret with a direct download link to the voiceover.
+- `.github/workflows/render.yml` — renders a video on GitHub Actions (Actions → Render video → Run workflow). Uses `voiceover.mp3` from the repo root (or a `VOICEOVER_URL` secret).
 - `src/StyleTests/` — 15-second style tests (A crayon, B Swiss poster, C archive, D flat cartoon, E muted cartoon)
 - `CLAUDE.md` — the channel's visual, pacing and sound rules
 
-**Voiceover not included.** The voice recordings are not in this repo. To render, add your own files:
-`public/voiceover.mp3` (full video) and `public/voiceover-15s.wav` (style tests).
+**Voiceover.** `voiceover.mp3` is in the repo root. To render locally, copy it to `public/voiceover.mp3`
+(the style tests also need `public/voiceover-15s.wav`, the first 14.8 s of it).
 
 **Render the full video**
 

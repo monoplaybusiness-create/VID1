@@ -1,9 +1,9 @@
 name: Render video
 
 # Run manually: GitHub → Actions → "Render video" → Run workflow.
-# The voice recording is not in this public repo. Add a repository secret named
-# VOICEOVER_URL containing a direct download link to your voiceover.mp3
-# (Settings → Secrets and variables → Actions → New repository secret).
+# Voiceover: uses voiceover.mp3 from the repo root (or public/voiceover.mp3).
+# Optional fallback: a repository secret named VOICEOVER_URL with a direct
+# download link to the MP3 (Settings → Secrets and variables → Actions).
 
 on:
   workflow_dispatch:
@@ -53,10 +53,13 @@ jobs:
         run: |
           if [ -f public/voiceover.mp3 ]; then
             echo "Using public/voiceover.mp3 from the repository."
+          elif [ -f voiceover.mp3 ]; then
+            echo "Using voiceover.mp3 from the repository root."
+            cp voiceover.mp3 public/voiceover.mp3
           elif [ -n "$VOICEOVER_URL" ]; then
             curl -fsSL --retry 3 "$VOICEOVER_URL" -o public/voiceover.mp3
           else
-            echo "::error::No voiceover found. Add a VOICEOVER_URL repository secret with a direct download link to voiceover.mp3."
+            echo "::error::No voiceover found. Add voiceover.mp3 to the repo root, or a VOICEOVER_URL secret with a direct download link."
             exit 1
           fi
           # Guard against a link that returns a web page instead of the audio file.
