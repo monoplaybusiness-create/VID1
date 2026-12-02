@@ -5,3 +5,11 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Voice recordings stay private (add them locally to render)
+voiceover.mp3
+public/voiceover.mp3
+public/voiceover-15s.wav
+
+# Linked copy of .agents/skills
+.claude/skills/

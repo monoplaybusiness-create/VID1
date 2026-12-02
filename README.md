@@ -9,7 +9,20 @@
   </a>
 </p>
 
-Welcome to your Remotion project!
+Animated YouTube explainers built with Remotion.
+
+- `src/Switzerland/` — full video: "Switzerland Has No Oil, No Sea and No Gold Mines. So Why Is It So Rich?"
+- `src/StyleTests/` — 15-second style tests (A crayon, B Swiss poster, C archive, D flat cartoon, E muted cartoon)
+- `CLAUDE.md` — the channel's visual, pacing and sound rules
+
+**Voiceover not included.** The voice recordings are not in this repo. To render, add your own files:
+`public/voiceover.mp3` (full video) and `public/voiceover-15s.wav` (style tests).
+
+**Render the full video**
+
+```console
+npx remotion render src/index.ts Switzerland out/Switzerland.mp4
+```
 
 ## Commands
 

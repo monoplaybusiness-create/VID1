@@ -2,12 +2,68 @@ import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
+import { StyleCrayon } from "./StyleTests/StyleCrayon";
+import { StylePoster } from "./StyleTests/StylePoster";
+import { StyleArchive } from "./StyleTests/StyleArchive";
+import { StyleCartoon } from "./StyleTests/StyleCartoon";
+import { SwitzerlandVideo } from "./Switzerland/Video";
+import { StyleToon } from "./StyleTests/StyleToon";
 
 // Each <Composition> is an entry in the sidebar!
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Switzerland"
+        component={SwitzerlandVideo}
+        durationInFrames={23880}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Folder name="StyleTests">
+        <Composition
+          id="StyleE-Toon"
+          component={StyleToon}
+          durationInFrames={444}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="StyleA-Crayon"
+          component={StyleCrayon}
+          durationInFrames={444}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="StyleB-SwissPoster"
+          component={StylePoster}
+          durationInFrames={444}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="StyleC-Archive"
+          component={StyleArchive}
+          durationInFrames={444}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+        <Composition
+          id="StyleD-FlatCartoon"
+          component={StyleCartoon}
+          durationInFrames={444}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+      </Folder>
       <Folder name="Elements">
         <Composition
           id="Logo"
@@ -50,7 +106,6 @@ export const RemotionRoot: React.FC = () => {
           titleColor: "#000000",
         }}
       />
-
     </>
   );
 };
