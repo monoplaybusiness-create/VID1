@@ -8,12 +8,21 @@ import { StyleArchive } from "./StyleTests/StyleArchive";
 import { StyleCartoon } from "./StyleTests/StyleCartoon";
 import { SwitzerlandVideo } from "./Switzerland/Video";
 import { StyleToon } from "./StyleTests/StyleToon";
+import { SwitzerlandE } from "./SwitzerlandE/Video";
 
 // Each <Composition> is an entry in the sidebar!
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SwitzerlandE"
+        component={SwitzerlandE}
+        durationInFrames={23880}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="Switzerland"
         component={SwitzerlandVideo}

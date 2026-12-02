@@ -11,7 +11,9 @@
 
 Animated YouTube explainers built with Remotion.
 
-- `src/Switzerland/` — full video: "Switzerland Has No Oil, No Sea and No Gold Mines. So Why Is It So Rich?"
+- `src/SwitzerlandE/` — full video in the channel style (Style E): "Switzerland Has No Oil, No Sea and No Gold Mines. So Why Is It So Rich?" (composition `SwitzerlandE`)
+- `src/Switzerland/` — the same video in Style D (composition `Switzerland`)
+- `.github/workflows/render.yml` — renders a video on GitHub Actions (Actions → Render video → Run workflow). Needs a `VOICEOVER_URL` repository secret with a direct download link to the voiceover.
 - `src/StyleTests/` — 15-second style tests (A crayon, B Swiss poster, C archive, D flat cartoon, E muted cartoon)
 - `CLAUDE.md` — the channel's visual, pacing and sound rules
 
@@ -21,7 +23,7 @@ Animated YouTube explainers built with Remotion.
 **Render the full video**
 
 ```console
-npx remotion render src/index.ts Switzerland out/Switzerland.mp4
+npx remotion render src/index.ts SwitzerlandE out/SwitzerlandE.mp4
 ```
 
 ## Commands

@@ -426,7 +426,7 @@ const SceneAlps: React.FC<{ start: number }> = ({ start }) => {
   );
 };
 
-const TOON_SCENES = [
+export const TOON_SCENES = [
   { name: "Split-flap: no oil, no sea, gold?", from: 0, to: 5.06, Comp: SceneBoard },
   { name: "Panning the stream", from: 5.06, to: 8.4, Comp: ScenePan },
   { name: "That's about it", from: 8.4, to: 9.95, Comp: SceneAbout },
@@ -437,7 +437,7 @@ const TOON_SCENES = [
 const flaps = (at: number, n: number, label: string): Sfx[] =>
   Array.from({ length: n }, (_, i) => ({ name: `${label} flap ${i + 1}`, at: at + i * 0.045, src: "key.wav", volume: 0.35 }));
 
-const SFX: Sfx[] = [
+export const TOON_SFX: Sfx[] = [
   { name: "Plaque", at: 0.02, src: "thud.wav", volume: 0.4 },
   ...flaps(B.oil - 0.15, 4, "Oil"),
   { name: "Gasp oil", at: B.oil + 0.15, src: "pop.wav", volume: 0.4 },
@@ -474,7 +474,7 @@ export const StyleToon: React.FC = () => {
           <s.Comp start={s.from} />
         </Sequence>
       ))}
-      <SoundLayer items={SFX} />
+      <SoundLayer items={TOON_SFX} />
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,79 @@
+name: Render video
+
+# Run manually: GitHub → Actions → "Render video" → Run workflow.
+# The voice recording is not in this public repo. Add a repository secret named
+# VOICEOVER_URL containing a direct download link to your voiceover.mp3
+# (Settings → Secrets and variables → Actions → New repository secret).
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID to render"
+        required: true
+        default: "SwitzerlandE"
+        type: choice
+        options:
+          - SwitzerlandE
+          - Switzerland
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render ${{ inputs.composition }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      COMPOSITION: ${{ inputs.composition }}
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Chrome Headless Shell dependencies (Ubuntu 24.04)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2 \
+            libcairo2 libpango-1.0-0 libatk-bridge2.0-0
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Get voiceover
+        env:
+          VOICEOVER_URL: ${{ secrets.VOICEOVER_URL }}
+        run: |
+          if [ -f public/voiceover.mp3 ]; then
+            echo "Using public/voiceover.mp3 from the repository."
+          elif [ -n "$VOICEOVER_URL" ]; then
+            curl -fsSL --retry 3 "$VOICEOVER_URL" -o public/voiceover.mp3
+          else
+            echo "::error::No voiceover found. Add a VOICEOVER_URL repository secret with a direct download link to voiceover.mp3."
+            exit 1
+          fi
+          # Guard against a link that returns a web page instead of the audio file.
+          if ! file public/voiceover.mp3 | grep -qiE "audio|mpeg|ID3"; then
+            echo "::error::public/voiceover.mp3 is not an audio file. Check that VOICEOVER_URL is a direct download link."
+            file public/voiceover.mp3
+            exit 1
+          fi
+          ls -la public/voiceover.mp3
+
+      - name: Render
+        run: npx remotion render src/index.ts "$COMPOSITION" "out/$COMPOSITION.mp4" --log=info
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-video
+          path: out/${{ inputs.composition }}.mp4
+          retention-days: 14
+          compression-level: 0

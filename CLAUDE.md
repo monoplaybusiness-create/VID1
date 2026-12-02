@@ -1,6 +1,8 @@
 # Video rules for this channel
 
-Every video uses ONE style: **Muted Cartoon** (Style E). Reference build: `src/StyleTests/StyleToon.tsx`. Reuse its `Person`, `FlapRow`/`FlapCell`, `Plaque`, `Cloud`, `Peak`, `PanProp`, `Stage` and `Defs` pieces instead of redrawing them.
+Every video uses ONE style: **Muted Cartoon** (Style E). Reference build: `src/StyleTests/StyleToon.tsx`. Reuse its `Person`, `FlapRow`/`FlapCell`, `Plaque`, `Cloud`, `Peak`, `PanProp`, `Stage` and `Defs` pieces instead of redrawing them. For a full-length video, start from `src/SwitzerlandE/kit.tsx`: its `Bean` (front-facing character), `Label` (yellow plaque; bracketed or "…" lines float as asides), `Calendar` (split-flap board), `W()` word-timing lookup and prop library are already in Style E.
+
+Videos are rendered on GitHub Actions (`.github/workflows/render.yml`), not locally, unless the user asks. Check work with stills: `COMP=<id> node tools/stills.mjs <outDir> <seconds...>`.
 
 ## Production
 
